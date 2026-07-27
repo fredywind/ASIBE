@@ -1,0 +1,21 @@
+{
+  "curriculum":{"code":"TI-OBE-AI-2026","name":"Kurikulum OBE S1 Teknik Informatika Berbasis AI","credits":144,"semesters":8,"tracks":3,"version":"0.1","status":"Draf Validasi"},
+  "counts":{"profiles":4,"cpl":10,"bk":28,"courses":61,"cpmk":5,"subcpmk":12,"assessments":6,"students":12},
+  "cpl":[
+    {"code":"TI-CPL-01","name":"Etika, karakter, profesionalisme, dan responsible AI","score":82.3,"percent":83.33,"status":"achieved"},
+    {"code":"TI-CPL-02","name":"Komunikasi, kolaborasi, kepemimpinan, dan pembelajaran sepanjang hayat","score":78.7,"percent":83.33,"status":"achieved"},
+    {"code":"TI-CPL-03","name":"Fondasi ilmu informatika","score":76.8,"percent":83.33,"status":"achieved"},
+    {"code":"TI-CPL-04","name":"Analisis permasalahan komputasi dan kebutuhan","score":72.4,"percent":83.33,"status":"achieved"},
+    {"code":"TI-CPL-05","name":"Data dan Business Intelligence berbasis AI","score":70.8,"percent":75,"status":"attention"},
+    {"code":"TI-CPL-06","name":"Rekayasa perangkat lunak berbasis AI","score":74.1,"percent":83.33,"status":"achieved"},
+    {"code":"TI-CPL-07","name":"Teknologi kreatif dan industri digital berbasis AI","score":71.9,"percent":75,"status":"attention"},
+    {"code":"TI-CPL-08","name":"Infrastruktur, cloud, platform, dan keamanan","score":68.6,"percent":66.67,"status":"action_required"},
+    {"code":"TI-CPL-09","name":"Inovasi produk digital dan technopreneurship","score":73.5,"percent":83.33,"status":"achieved"},
+    {"code":"TI-CPL-10","name":"Penelitian, inovasi, dan capstone","score":77.2,"percent":83.33,"status":"achieved"}
+  ],
+  "stages":[
+    {"semester":"S1","focus":"Fondasi karakter + komputasi","irm":"I"},{"semester":"S2","focus":"Algoritma + data + sistem","irm":"I/R"},{"semester":"S3","focus":"Software + web + AI dasar","irm":"I/R"},{"semester":"S4","focus":"AI + BI + keamanan","irm":"R"},{"semester":"S5","focus":"Jalur tahap I","irm":"R"},{"semester":"S6","focus":"Jalur tahap II + Capstone I","irm":"R/M"},{"semester":"S7","focus":"Magang + Capstone II","irm":"M"},{"semester":"S8","focus":"Tugas Akhir","irm":"M"}
+  ],
+  "cqi":[{"code":"CQI-2026-CPL08-001","cpl":"TI-CPL-08","problem":"Ketercapaian CPL-08 di bawah target 75%.","action":"Standarisasi lab guide, kalibrasi rubrik, penambahan sandbox cloud, tutorial remedial, dan moderasi silang.","pic":"Koordinator OBE/CPL","due":"30 Jun 2027","progress":35,"priority":"high","status":"in_progress"}],
+  "sync":[{"time":"14 Jul 2026 14:10","entity":"Dosen","received":42,"new":0,"updated":3,"status":"success"},{"time":"14 Jul 2026 14:08","entity":"Mahasiswa","received":620,"new":12,"updated":18,"status":"success"},{"time":"14 Jul 2026 14:05","entity":"Mata Kuliah","received":61,"new":0,"updated":2,"status":"success"}]
+}

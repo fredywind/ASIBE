@@ -1,0 +1,218 @@
+openapi: 3.0.3
+info:
+  title: Kontrak REST API SIAKAD untuk ASIBE
+  version: 1.0.0-draft
+  description: >-
+    Kerangka kontrak integrasi read-only dari SIAKAD ke ASIBE. Implementasi final harus
+    diselaraskan dengan API SIAKAD yang tersedia, kebijakan perlindungan data, dan tata kelola institusi.
+servers:
+  - url: https://siakad.example.ac.id/api/v1
+security:
+  - bearerAuth: []
+paths:
+  /academic-years:
+    get:
+      summary: Daftar tahun akademik
+      parameters:
+        - $ref: '#/components/parameters/UpdatedSince'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AcademicYearPage'}
+  /lecturers:
+    get:
+      summary: Daftar dosen
+      parameters:
+        - $ref: '#/components/parameters/UpdatedSince'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LecturerPage'}
+  /students:
+    get:
+      summary: Daftar mahasiswa
+      parameters:
+        - $ref: '#/components/parameters/UpdatedSince'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/StudentPage'}
+  /courses:
+    get:
+      summary: Daftar mata kuliah
+      parameters:
+        - $ref: '#/components/parameters/UpdatedSince'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CoursePage'}
+  /course-offerings:
+    get:
+      summary: Daftar kelas mata kuliah berjalan
+      parameters:
+        - name: academic_year
+          in: query
+          schema: {type: string}
+        - $ref: '#/components/parameters/UpdatedSince'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OfferingPage'}
+  /course-offerings/{external_id}/members:
+    get:
+      summary: Peserta kelas
+      parameters:
+        - name: external_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Berhasil
+  /course-offerings/{external_id}/lecturers:
+    get:
+      summary: Penugasan dosen kelas
+      parameters:
+        - name: external_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Berhasil
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    UpdatedSince:
+      name: updated_since
+      in: query
+      schema: {type: string, format: date-time}
+    Page:
+      name: page
+      in: query
+      schema: {type: integer, minimum: 1, default: 1}
+    PageSize:
+      name: page_size
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 500, default: 100}
+  schemas:
+    PageMeta:
+      type: object
+      properties:
+        page: {type: integer}
+        page_size: {type: integer}
+        total: {type: integer}
+        next_cursor: {type: string, nullable: true}
+    AcademicYear:
+      type: object
+      required: [external_id,code,name,year_start,term]
+      properties:
+        external_id: {type: string}
+        code: {type: string}
+        name: {type: string}
+        year_start: {type: integer}
+        term: {type: string, enum: [odd,even,short]}
+        start_date: {type: string, format: date, nullable: true}
+        end_date: {type: string, format: date, nullable: true}
+        is_active: {type: boolean}
+        source_updated_at: {type: string, format: date-time, nullable: true}
+    Lecturer:
+      type: object
+      required: [external_id,full_name]
+      properties:
+        external_id: {type: string}
+        nidn: {type: string, nullable: true}
+        employee_no: {type: string, nullable: true}
+        full_name: {type: string}
+        email: {type: string, format: email, nullable: true}
+        phone: {type: string, nullable: true}
+        academic_rank: {type: string, nullable: true}
+        status: {type: string, nullable: true}
+        is_active: {type: boolean}
+        source_updated_at: {type: string, format: date-time, nullable: true}
+    Student:
+      type: object
+      required: [external_id,student_no,full_name]
+      properties:
+        external_id: {type: string}
+        student_no: {type: string}
+        full_name: {type: string}
+        email: {type: string, format: email, nullable: true}
+        cohort_year: {type: integer, nullable: true}
+        program_code: {type: string, nullable: true}
+        status: {type: string, nullable: true}
+        is_active: {type: boolean}
+        source_updated_at: {type: string, format: date-time, nullable: true}
+    Course:
+      type: object
+      required: [external_id,code,name,credits]
+      properties:
+        external_id: {type: string}
+        code: {type: string}
+        name: {type: string}
+        credits: {type: number, format: float}
+        program_code: {type: string, nullable: true}
+        course_type: {type: string, nullable: true}
+        is_active: {type: boolean}
+        source_updated_at: {type: string, format: date-time, nullable: true}
+    Offering:
+      type: object
+      required: [external_id,academic_year_external_id,course_external_id,class_code]
+      properties:
+        external_id: {type: string}
+        academic_year_external_id: {type: string}
+        course_external_id: {type: string}
+        class_code: {type: string}
+        capacity: {type: integer, nullable: true}
+        delivery_mode: {type: string, nullable: true}
+        status: {type: string}
+        source_updated_at: {type: string, format: date-time, nullable: true}
+    AcademicYearPage:
+      type: object
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/AcademicYear'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    LecturerPage:
+      type: object
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/Lecturer'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    StudentPage:
+      type: object
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/Student'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    CoursePage:
+      type: object
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/Course'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}
+    OfferingPage:
+      type: object
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/Offering'}}
+        meta: {$ref: '#/components/schemas/PageMeta'}

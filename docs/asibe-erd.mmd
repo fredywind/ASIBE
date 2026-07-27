@@ -1,0 +1,24 @@
+erDiagram
+  OBE_CURRICULA ||--o{ OBE_GRADUATE_PROFILES : contains
+  OBE_CURRICULA ||--o{ OBE_CPLS : contains
+  OBE_CURRICULA ||--o{ OBE_STUDY_MATERIALS : contains
+  OBE_GRADUATE_PROFILES }o--o{ OBE_CPLS : profile_cpl
+  OBE_CPLS }o--o{ OBE_STUDY_MATERIALS : cpl_bk
+  REF_COURSES ||--o{ OBE_CURRICULUM_COURSES : arranged
+  OBE_CURRICULUM_COURSES }o--o{ OBE_CPLS : course_cpl
+  OBE_CURRICULUM_COURSES }o--o{ OBE_STUDY_MATERIALS : course_bk
+  OBE_CURRICULUM_COURSES ||--o{ OBE_RPS : versions
+  OBE_RPS ||--o{ OBE_CPMKS : contains
+  OBE_CPMKS ||--o{ OBE_SUB_CPMKS : contains
+  OBE_CPMKS }o--o{ OBE_CPLS : cpmk_cpl
+  OBE_CPMKS }o--o{ OBE_STUDY_MATERIALS : cpmk_bk
+  REF_COURSE_OFFERINGS ||--o{ OBE_ASSESSMENTS : runs
+  OBE_ASSESSMENTS ||--o{ OBE_ASSESSMENT_ITEMS : contains
+  OBE_ASSESSMENT_ITEMS ||--o{ OBE_ASSESSMENT_MAPPINGS : maps
+  OBE_ASSESSMENT_ITEMS ||--o{ OBE_STUDENT_SCORES : scored
+  OBE_ASSESSMENTS ||--o{ OBE_EVIDENCES : proves
+  OBE_ASSESSMENTS ||--o{ OBE_MODERATIONS : moderated
+  OBE_CPMKS ||--o{ OBE_CPMK_RESULTS : results
+  OBE_CPLS ||--o{ OBE_COURSE_CPL_RESULTS : contributes
+  OBE_CPLS ||--o{ OBE_CPL_RESULTS : aggregates
+  OBE_CPLS ||--o{ OBE_CQI_ACTIONS : improves
